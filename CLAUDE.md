@@ -77,7 +77,12 @@ que `dependencies` y `devDependencies` en `package.json`.
 (noviembre de 2026): ESLint 10 pide `minimatch` 10, que tiene un aviso de
 Dependabot (#15, denegación de servicio por patrones; afecta solo a quien
 corre el linter), y la corregida es la 11. El `overrides` le dice a npm
-que para todo el árbol use `^11.0.1`; en el árbol solo ESLint la usa,
+que para todo el árbol use `^11.0.8` (era `^11.0.1`; en diciembre de 2026
+subió por tres avisos más de minimatch, corregidos en la 11.0.8, junto con
+cross-spawn 7.1.2, otra dependencia de ESLint, y React Router 7.18.7, que
+corrige seis avisos; de esos, solo el de las direcciones con muchas barras
+al final alcanzaba a esta aplicación, que no usa la parte de servidor de
+React Router); en el árbol solo ESLint la usa,
 así que no toca nada de producción. Verificado: `npm run lint` da los
 mismos 10 errores conocidos y el build pasa. Se saca el día que ESLint
 pida `minimatch` 11 por su cuenta (`npm ls minimatch` lo muestra). Las
