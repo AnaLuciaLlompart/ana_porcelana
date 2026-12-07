@@ -488,8 +488,12 @@ button:not(:disabled):hover {
     grid-template-columns: 240px minmax(0, 1fr) !important;
   }
 
+  /* La galería mide lo que deja el alto de la ventana (la foto es
+     cuadrada), para que la foto y las miniaturas entren enteras sin
+     bajar; nunca más que la mitad, ni menos de 320. */
   .catalogo-detalle {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-columns: max(320px, min(calc(100dvh - 310px), calc(50% - 14px))) minmax(0, 1fr) !important;
+    gap: 40px !important;
   }
 }
 

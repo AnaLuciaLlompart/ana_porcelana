@@ -2172,7 +2172,12 @@ es una fila con todas las fotos, que se desplaza de costado con
 `scroll-snap` para frenar siempre en una foto; seguir el dedo y la inercia
 los hace el navegador, sin librerías. Las miniaturas se sincronizan con la
 fila en los dos sentidos: `alDeslizar` marca la que quedó a la vista e
-`irAFoto` lleva la fila hasta la que se toca.
+`irAFoto` lleva la fila hasta la que se toca. En escritorio (y solo ahí,
+porque en el celular se desliza con el dedo) la foto lleva además las
+flechas < > adentro, a los costados (pedido de la usuaria, diciembre de
+2026): dos botones redondos blancos que llaman a `irAFoto` con la foto
+de al lado y se esconden en la primera y en la última; con una sola foto
+no aparecen.
 
 **`INSTAGRAM_USUARIO = 'ana_porcelanaa'` e `INSTAGRAM_URL` viven en
 `constantes.js`.** Es con doble a al final, distinto del nombre del
@@ -2260,7 +2265,12 @@ De 900px para arriba, solo medidas:
   título a 36px (22 en celular).
 - `catalogo-columnas`: la grilla del listado; `240px 1fr`, filtros y
   tarjetas. Va solo cuando hay filtros que poner en la primera columna.
-- `catalogo-detalle`: la grilla del detalle; galería y datos lado a lado.
+- `catalogo-detalle`: la grilla del detalle; galería y datos lado a lado,
+  con 40 de separación. La columna de la galería mide
+  `100dvh - 310px` (la foto es cuadrada: así la foto y las miniaturas
+  entran enteras sin bajar, pedido de la usuaria de diciembre de 2026),
+  nunca más que la mitad ni menos de 320. A 1366×768 la foto mide 458px;
+  antes medía 562 y se cortaba abajo.
 - `catalogo-seleccion`: la grilla de la selección; lista y resumen de
   320px lado a lado.
 

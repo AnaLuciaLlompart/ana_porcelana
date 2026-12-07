@@ -24,7 +24,7 @@ import {
 export default function DetalleCatalogo() {
   const { id } = useParams()
   const ubicacion = useLocation()
-  const { seleccion } = useOutletContext()
+  const { seleccion, esEscritorio } = useOutletContext()
 
   const [producto, setProducto] = useState(null)
   const [cargando, setCargando] = useState(true)
@@ -130,6 +130,30 @@ export default function DetalleCatalogo() {
     fila.current.scrollTo({ left: indice * fila.current.clientWidth, behavior: 'smooth' })
   }
 
+  // Las flechas < > de la foto, solo en escritorio: en el celular se
+  // desliza con el dedo. Van adentro de la foto, a los costados, y se
+  // esconden en la primera y en la última.
+  const conFlechas = esEscritorio && producto.imagenes.length > 1
+
+  function estiloFlecha(lado) {
+    return {
+      position: 'absolute',
+      top: '50%',
+      [lado]: 12,
+      transform: 'translateY(-50%)',
+      width: 40,
+      height: 40,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      border: '1px solid #E0E8EB',
+      borderRadius: '50%',
+      background: 'rgba(255,255,255,.88)',
+      color: '#557385',
+      cursor: 'pointer',
+    }
+  }
+
   // Los dos botones de los costados del contador: cuadrados, sin fondo,
   // separados del número por una línea.
   const estiloBotonContador = {
@@ -176,6 +200,7 @@ export default function DetalleCatalogo() {
         <div>
           <div
             style={{
+              position: 'relative',
               aspectRatio: '1',
               width: '100%',
               display: 'flex',
@@ -223,6 +248,31 @@ export default function DetalleCatalogo() {
               <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#87A0B0" strokeWidth="1.2">
                 <path strokeLinecap="round" strokeLinejoin="round" d={ICONO_CAMARA} />
               </svg>
+            )}
+
+            {conFlechas && fotoIdx > 0 && (
+              <button
+                onClick={() => irAFoto(fotoIdx - 1)}
+                aria-label="Foto anterior"
+                className="catalogo-suave"
+                style={estiloFlecha('left')}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+            )}
+            {conFlechas && fotoIdx < producto.imagenes.length - 1 && (
+              <button
+                onClick={() => irAFoto(fotoIdx + 1)}
+                aria-label="Foto siguiente"
+                className="catalogo-suave"
+                style={estiloFlecha('right')}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             )}
           </div>
 
